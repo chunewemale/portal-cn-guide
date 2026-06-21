@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>足球竞彩 · 产品速览 | 专注竞彩场景</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f5f7fb;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* 深色头图 (hero) */
+        .hero {
+            background: linear-gradient(145deg, #0b1120 0%, #1a2639 100%);
+            color: #e2e8f0;
+            padding: 4rem 1.5rem 3.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            background: #f5f7fb;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            transform: scaleX(2);
+            opacity: 0.95;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(to right, #facc15, #fbbf24);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            max-width: 640px;
+            margin: 0 auto 0.4rem;
+            font-size: 1.1rem;
+            color: #94a3b8;
+        }
+
+        .hero .sub-meta {
+            display: inline-block;
+            margin-top: 1.2rem;
+            font-size: 0.85rem;
+            padding: 0.25rem 1rem;
+            border: 1px solid #334155;
+            border-radius: 40px;
+            color: #cbd5e1;
+        }
+
+        /* 正文浅色区域 */
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        section {
+            margin-bottom: 2.8rem;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            border-left: 4px solid #fbbf24;
+            padding-left: 1rem;
+            margin-bottom: 1.2rem;
+            color: #0f172a;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1e293b;
+        }
+
+        .desc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 18px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid #edf2f7;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .card p {
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .card .tag {
+            display: inline-block;
+            background: #eef2ff;
+            color: #3b3f7a;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            margin-bottom: 0.6rem;
+            font-weight: 500;
+        }
+
+        .highlight-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.6rem;
+            margin-top: 0.8rem;
+        }
+
+        .highlight-list li {
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #1e293b;
+        }
+
+        .highlight-list li::before {
+            content: "▹";
+            color: #f59e0b;
+            font-weight: bold;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.9rem 0;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: #0f172a;
+        }
+
+        .faq-item p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .usage-note {
+            background: #f8fafc;
+            border-left: 3px solid #facc15;
+            padding: 1.2rem 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0 1rem;
+        }
+
+        .usage-note p {
+            margin: 0.3rem 0;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #1e40af;
+            text-decoration: underline;
+        }
+
+        .footer-meta {
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 700px) {
+            .desc-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .container {
+                padding: 1.8rem 1rem 3rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            .card {
+                padding: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <h1>足球竞彩 · 用途速查</h1>
+    <p>面向对足球竞猜有真实需求的用户，清晰呈现平台角色、可用功能与基本使用逻辑。</p>
+    <span class="sub-meta">产品说明式 · 精简聚焦</span>
+</header>
+
+<main class="container">
+
+    <!-- 摘要：快速识别用途 -->
+    <section>
+        <h2>一句话摘要</h2>
+        <p style="font-size:1.05rem; max-width: 780px;">
+            <a href="https://portal-cn-footballbet.com">足球竞彩</a> 是一个围绕足球赛事竞猜场景设计的工具型平台，用户可在此获取赛事参考、组合玩法及基础数据辅助。 
+            页面结构清晰，适合希望快速了解竞彩玩法与对应选项的新老用户。
+        </p>
+    </section>
+
+    <!-- 产品亮点（卡片） -->
+    <section>
+        <h2>亮点速览</h2>
+        <div class="desc-grid">
+            <div class="card">
+                <span class="tag">结构</span>
+                <h3>赛事清单 + 玩法面板</h3>
+                <p>主界面按时间与联赛组织比赛列表，每种玩法（胜平负、让球、比分等）独立切换。无需跳转多级菜单，所有选项集中呈现。</p>
+            </div>
+            <div class="card">
+                <span class="tag">交互</span>
+                <h3>即时勾选 & 组合预览</h3>
+                <p>点击选项即加入待选列表，所选场次与赔率实时展示，支持多种串关方式（2串1、3串1等）。操作反馈直接，减少误触。</p>
+            </div>
+            <div class="card">
+                <span class="tag">信息</span>
+                <h3>赔率浮动 & 基本面参考</h3>
+                <p>赔率随市场变化刷新，同时提供近况、交锋、积分等简版数据，辅助用户自行判断。不包含任何预测或保证性描述。</p>
+            </div>
+            <div class="card">
+                <span class="tag">适配</span>
+                <h3>移动优先 · 响应布局</h3>
+                <p>针对手机与平板浏览优化，关键按钮与赔率数字在窄屏下依然可读。桌面端则展示更多并行比赛卡片。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 使用建议 + 真实场景 -->
+    <section>
+        <h2>使用建议 & 典型场景</h2>
+        <div class="usage-note">
+            <p><strong>场景一：快速筛选当日比赛</strong><br>
+            进入 <a href="https://portal-cn-footballbet.com">足球竞彩</a> 后，默认按开赛时间排列。可使用联赛筛选（如英超、西甲）缩小范围，再逐一查看玩法选项。</p>
+            <p><strong>场景二：组合串关前的参考</strong><br>
+            勾选 2–3 场看好的选项，系统自动计算最高与最低赔付。建议先查看「交锋记录」与「近期战绩」模块，再决定是否组合。</p>
+            <p><strong>场景三：熟悉竞彩基础玩法</strong><br>
+            新手可先浏览「胜平负」与「让球胜平负」，赔率旁附有简明规则提示。无需注册即可浏览全部内容。</p>
+        </div>
+        <ul class="highlight-list">
+            <li>无需登录即可查看全部比赛与赔率</li>
+            <li>支持双色高亮区分主客队方向</li>
+            <li>所选场次保留至关闭标签页前</li>
+            <li>数据来源与更新频率在页脚说明</li>
+        </ul>
+    </section>
+
+    <!-- FAQ 摘要（3条，真实克制） -->
+    <section>
+        <h2>常见疑问摘要</h2>
+        <div class="faq-item">
+            <strong>Q：是否需要注册或付费？</strong>
+            <p>浏览比赛、查看赔率与组合计算均免费，无需注册。部分个性化功能（如保存方案）可能需要简易账号，页面上有明确提示。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：赔率更新时间？</strong>
+            <p>赔率跟随市场数据变动，通常在比赛前 1–2 小时更新较频繁。具体延迟范围在页面底部「数据说明」中标注。</p>
+        </div>
+        <div class="faq-item">
+            <strong>Q：是否提供中奖预测或推荐？</strong>
+            <p>不提供。平台仅展示客观数据与玩法选项，所有判断由用户自行做出。任何带有「稳单」「必中」字样的信息均非本站内容。</p>
+        </div>
+    </section>
+
+    <!-- 访问说明 + 自然嵌入链接 -->
+    <section style="margin-bottom: 1rem;">
+        <p style="background:#f1f5f9; padding: 0.8rem 1.2rem; border-radius: 30px; display: inline-block; font-size:0.95rem;">
+            📌 若需直接使用，可打开 <a href="https://portal-cn-footballbet.com">足球竞彩</a> 并开始浏览赛事清单。所有功能均可在不登录状态下体验。
+        </p>
+    </section>
+
+    <div class="footer-meta">
+        <p>产品说明页 · 仅做用途介绍 · 数据与功能以实际页面为准</p>
+        <p style="margin-top:0.3rem;">内容版本：2025 · 简洁专业方向</p>
+    </div>
+
+</main>
+
+</body>
+</html>
