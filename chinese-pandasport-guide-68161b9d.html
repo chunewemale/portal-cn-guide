@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>熊猫体育 – 信息卡片介绍页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f2f3f5;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e1f22;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* hero 卡 */
+    .hero {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.03);
+      padding: 3rem 2rem 2.8rem 2rem;
+      margin-bottom: 2.2rem;
+      border: 1px solid #e6e8ec;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #101214;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero .sub {
+      font-size: 1.2rem;
+      color: #4a4d54;
+      max-width: 640px;
+      margin: 0 auto;
+      font-weight: 370;
+    }
+
+    .hero .tagline {
+      display: inline-block;
+      background: #eef0f3;
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      font-size: 0.85rem;
+      color: #3a3d44;
+      margin-top: 1.8rem;
+      border: 1px solid #d8dce2;
+    }
+
+    /* 卡片网格 */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.8rem 1.6rem 1.6rem 1.6rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02), 0 1px 4px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e7e9ed;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      font-weight: 480;
+      margin-bottom: 0.6rem;
+      border-left: 4px solid #7f8a9a;
+      padding-left: 0.8rem;
+      color: #1e2128;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: #3f434c;
+      margin-bottom: 0.6rem;
+    }
+
+    .card .meta {
+      font-size: 0.9rem;
+      color: #6b707b;
+      border-top: 1px solid #edeff2;
+      padding-top: 0.9rem;
+      margin-top: 0.8rem;
+    }
+
+    /* 自然链接段落卡片 */
+    .link-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 2rem 2rem 2rem 2rem;
+      border: 1px solid #e7e9ed;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      margin-bottom: 2.2rem;
+    }
+
+    .link-card p {
+      font-size: 1.1rem;
+      color: #2c2f36;
+      max-width: 780px;
+      margin-bottom: 0.6rem;
+    }
+
+    .link-card a {
+      color: #1f3b6b;
+      text-decoration: none;
+      border-bottom: 1px solid #b3c0d4;
+      font-weight: 450;
+      transition: border-color 0.15s;
+    }
+
+    .link-card a:hover {
+      border-bottom-color: #1f3b6b;
+    }
+
+    /* 适合人群小卡片组 */
+    .audience-section {
+      background: transparent;
+      margin-bottom: 2.2rem;
+    }
+
+    .audience-section h2 {
+      font-size: 1.6rem;
+      font-weight: 460;
+      margin-bottom: 1.2rem;
+      color: #1a1c23;
+      letter-spacing: -0.01em;
+    }
+
+    .audience-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .audience-item {
+      background: #ffffff;
+      border: 1px solid #e2e5ea;
+      border-radius: 40px;
+      padding: 0.5rem 1.5rem;
+      font-size: 0.95rem;
+      color: #2a2e38;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+      transition: background 0.15s;
+    }
+
+    .audience-item:hover {
+      background: #f8f9fb;
+    }
+
+    /* FAQ 摘要卡片 */
+    .faq-summary {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.8rem 2rem 2rem 2rem;
+      border: 1px solid #e7e9ed;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      margin-bottom: 2.2rem;
+    }
+
+    .faq-summary h3 {
+      font-size: 1.2rem;
+      font-weight: 470;
+      margin-bottom: 0.5rem;
+    }
+
+    .faq-summary details {
+      margin-top: 0.8rem;
+      border-top: 1px solid #edeff2;
+      padding-top: 0.8rem;
+    }
+
+    .faq-summary summary {
+      cursor: pointer;
+      font-weight: 420;
+      color: #1f2937;
+      padding: 0.3rem 0;
+      font-size: 1rem;
+    }
+
+    .faq-summary summary::-webkit-details-marker {
+      color: #7b8492;
+    }
+
+    .faq-summary .answer {
+      color: #3f4551;
+      margin: 0.5rem 0 0.2rem 0;
+      padding-left: 0.6rem;
+    }
+
+    .footnote {
+      text-align: center;
+      padding-top: 1rem;
+      font-size: 0.9rem;
+      color: #6a707c;
+      border-top: 1px solid #dfe2e7;
+      margin-top: 1.8rem;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #dce0e5;
+      margin: 0.8rem 0;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero {
+        padding: 2rem 1.2rem;
+      }
+      .card {
+        padding: 1.4rem 1.2rem;
+      }
+      .link-card {
+        padding: 1.6rem 1.2rem;
+      }
+      .faq-summary {
+        padding: 1.4rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- hero　卡片 -->
+  <div class="hero">
+    <h1>熊猫体育 · 日常查询与对照</h1>
+    <div class="sub">围绕体育信息、赛事参考与延伸阅读，提供一种平实的卡片式浏览方式。</div>
+    <span class="tagline">信息卡片 · 轻量对照</span>
+  </div>
+
+  <!-- 三张用途卡片 -->
+  <div class="grid-cards">
+    <div class="card">
+      <h3>赛事查询</h3>
+      <p>比分、赛程或历史数据，通过站内索引快速定位。适合赛前赛后做简单对照，不堆叠冗余推送。</p>
+      <div class="meta">覆盖足球、篮球、网球等主流项目</div>
+    </div>
+    <div class="card">
+      <h3>队伍与联赛档案</h3>
+      <p>球队阵容、联赛积分、近期状态——页面以卡片形式陈列，方便横向对比。每项数据附有简短说明，降低理解门槛。</p>
+      <div class="meta">数据源保持更新，但以参考为准</div>
+    </div>
+    <div class="card">
+      <h3>延伸阅读</h3>
+      <p>赛事背景、规则变化或观察笔记，内容偏向客观陈述。适合想进一步了解比赛脉络的读者，不夸大不诱导。</p>
+      <div class="meta">不定期补充，篇幅控制在几百字</div>
+    </div>
+  </div>
+
+  <!-- 自然链接段落卡片 -->
+  <div class="link-card">
+    <p>如果你正在寻找一个信息结构偏重对照与查阅的体育站点，可以看一看 <a href="https://chinese-pandasport.com">熊猫体育</a>。页面里没有弹窗干扰，也没有夸张的宣传语，多数内容以分区卡片呈现，你只需要根据标题或标签自行翻阅。</p>
+    <p>它的设计思路是：把你可能用到的数据或短文放在不同卡片内，像翻看一本简洁的手册。无论是查一下某支球队的近况，还是读一段简短的赛事观察，都可以直接从主页开始。</p>
+  </div>
+
+  <!-- 适合人群 · 用柔性标签组 -->
+  <div class="audience-section">
+    <h2>适合这样的人群</h2>
+    <div class="audience-grid">
+      <span class="audience-item">习惯先看结构再细读的人</span>
+      <span class="audience-item">对赛果与数据敏感的爱好者</span>
+      <span class="audience-item">希望减少信息干扰的浏览者</span>
+      <span class="audience-item">想快速对比多场次数据的用户</span>
+      <span class="audience-item">偶尔阅读非深度分析文章的读者</span>
+      <span class="audience-item">需要简洁卡片布局作为参考页</span>
+    </div>
+    <p style="margin-top: 1.2rem; color: #434853; font-size: 0.95rem; max-width: 600px;">无论你只是路过查询，还是习惯性翻阅，这个结构都不会给你太多负担。</p>
+  </div>
+
+  <!-- FAQ 摘要卡片 -->
+  <div class="faq-summary">
+    <h3>常见问题摘要</h3>
+    <details>
+      <summary>页面内容更新频率如何？</summary>
+      <div class="answer">数据类卡片随主流赛事周期调整，短文类不定时补充。没有固定推送，也不会在后台大量堆砌。</div>
+    </details>
+    <details>
+      <summary>卡片之间的数据会互相参照吗？</summary>
+      <div class="answer">部分卡片会在底部标注关联卡片编号或标签，方便你在站内跳转对比，但每个卡片本身独立完整。</div>
+    </details>
+    <details>
+      <summary>移动端浏览体验怎么样？</summary>
+      <div class="answer">卡片自动适配屏幕宽度，小屏下字体和间距略微调整，依然保持可读性。你可以随时缩放页面。</div>
+    </details>
+    <hr>
+    <div style="font-size: 0.9rem; color: #5b5f69; margin-top: 0.3rem;">注：本页为信息介绍与索引用途，不包含实时盘口或竞猜引导。</div>
+  </div>
+
+  <!-- 简单脚注 -->
+  <div class="footnote">
+    提供另一种信息组织方式 · 无弹窗 · 无诱导
+  </div>
+
+  <!-- 隐藏的创作种子（仅用于变化，不显示） -->
+  <!-- 448481bbbea0b6c2 -->
+</div>
+</body>
+</html>
